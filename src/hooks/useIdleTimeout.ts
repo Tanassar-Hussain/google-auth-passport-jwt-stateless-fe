@@ -10,7 +10,7 @@ const IDLE_EVENTS: (keyof WindowEventMap)[] = [
 ];
 
 export const useIdleTimeout = (onIdle: () => void, timeout = 30_000) => {
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const resetTimer = useCallback(() => {
     if (timerRef.current) {
