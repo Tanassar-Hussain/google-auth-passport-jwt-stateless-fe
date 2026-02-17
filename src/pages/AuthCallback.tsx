@@ -8,7 +8,6 @@ export const AuthCallback = () => {
   const setAuth = useAuthStore((state) => state.setAuth);
 
   useEffect(() => {
-    // Cookies are set by the backend redirect — just fetch the user profile
     authAPI.getUserProfile()
       .then((user) => {
         setAuth(user);
@@ -21,10 +20,10 @@ export const AuthCallback = () => {
   }, [navigate, setAuth]);
 
   return (
-    <div className="callback-container">
-      <div className="loading-spinner">
-        <div className="spinner"></div>
-        <p>Completing sign in...</p>
+    <div className="flex items-center justify-center min-h-[80vh]">
+      <div className="text-center">
+        <div className="w-12 h-12 border-4 border-muted border-t-primary rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-muted-foreground">Completing sign in...</p>
       </div>
     </div>
   );

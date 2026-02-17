@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { authAPI } from '../api/auth';
 import { useIdleTimeout } from '../hooks/useIdleTimeout';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import type { UserProfile } from '../types/user';
 
 export const Dashboard = () => {
@@ -58,45 +60,57 @@ export const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="dashboard-container">
-        <div className="loading-spinner">
-          <div className="spinner"></div>
-          <p>Loading profile...</p>
+      <div className="flex items-center justify-center min-h-[80vh]">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-muted border-t-primary rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading profile...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="dashboard-container">
-      <div className="dashboard-card">
-        <h1>Dashboard</h1>
-
-        {profile && (
-          <div className="profile-section">
-            {profile.photo && (
-              <img
-                src={profile.photo}
-                alt={profile.displayName}
-                className="profile-photo"
-              />
-            )}
-            <div className="profile-info">
-              <h2>{profile.displayName}</h2>
-              <p className="email">{profile.email}</p>
-              <p className="user-id">ID: {profile.id}</p>
-         
+    <div className="flex items-center justify-center min-h-[80vh]">
+      <Card className="w-full max-w-[500px] text-center">
+        <CardHeader>
+          <CardTitle className="text-2xl">Dashboard</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {profile && (
+            <div className="rounded-lg bg-muted/50 p-6 space-y-3">
+              {profile.photo && (
+                <img
+                  src={profile.photo}
+                  alt={profile.displayName}
+                  className="w-24 h-24 rounded-full mx-auto border-3 border-primary"
+                />
+              )}
+              <div>
+                <h2 className="text-xl font-semibold">{profile.displayName}</h2>
+                <p className="text-muted-foreground">{profile.email}</p>
+                <p className="text-sm text-muted-foreground/70 mt-1">ID: {profile.id}</p>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        <button onClick={handleRefreshToken} className="refresh-button">
-          {refreshStatus || 'Refresh Token'}
-        </button>
-        <button onClick={handleLogout} className="logout-button">
-          Sign Out
-        </button>
-      </div>
+          <div className="flex flex-col gap-3">
+            <Button
+              onClick={handleRefreshToken}
+              variant="outline"
+              className="w-full cursor-pointer"
+            >
+              {refreshStatus || 'Refresh Token'}
+            </Button>
+            <Button
+              onClick={handleLogout}
+              variant="destructive"
+              className="w-full cursor-pointer"
+            >
+              Sign Out
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };

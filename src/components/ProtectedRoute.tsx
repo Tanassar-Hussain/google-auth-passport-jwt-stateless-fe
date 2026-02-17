@@ -11,8 +11,8 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
 
   if (isLoading) {
     return (
-      <div className="loading-spinner">
-        <div className="spinner"></div>
+      <div className="flex items-center justify-center min-h-[80vh]">
+        <div className="w-12 h-12 border-4 border-muted border-t-primary rounded-full animate-spin" />
       </div>
     );
   }

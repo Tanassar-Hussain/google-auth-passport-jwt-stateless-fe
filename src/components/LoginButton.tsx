@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+
 const GOOGLE_AUTH_URL = 'http://localhost:3000/api/v1/auth/google';
 
 export const LoginButton = () => {
@@ -6,9 +8,10 @@ export const LoginButton = () => {
   };
 
   return (
-    <button
+    <Button
       onClick={handleLogin}
-      className="google-login-button"
+      variant="outline"
+      className="w-full gap-3 bg-white text-gray-700 hover:bg-gray-50 border-gray-300 h-12 text-base cursor-pointer"
     >
       <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
         <g fill="none" fillRule="evenodd">
@@ -19,6 +22,6 @@ export const LoginButton = () => {
         </g>
       </svg>
       Sign in with Google
-    </button>
+    </Button>
   );
 };
