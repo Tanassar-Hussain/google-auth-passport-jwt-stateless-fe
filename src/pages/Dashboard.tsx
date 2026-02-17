@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { authAPI } from '../api/auth';
+import { useIdleTimeout } from '../hooks/useIdleTimeout';
 import type { UserProfile } from '../types/user';
 
 export const Dashboard = () => {
@@ -25,7 +26,7 @@ export const Dashboard = () => {
     fetchProfile();
   }, []);
 
-  const handleLogout = async () => {
+  const handleLogout = useCallback(async () => {
     try {
       await authAPI.logout();
       storeLogout();
@@ -34,6 +35,24 @@ export const Dashboard = () => {
       console.error('Logout failed:', error);
       storeLogout();
       navigate('/');
+    }
+  }, [storeLogout, navigate]);
+
+  // Auto-logout after 30 seconds of inactivity
+  useIdleTimeout(handleLogout, 30_000);
+
+  const [refreshStatus, setRefreshStatus] = useState<string | null>(null);
+
+  const handleRefreshToken = async () => {
+    try {
+      setRefreshStatus('Refreshing...');
+      await authAPI.refresh();
+      setRefreshStatus('Token refreshed!');
+    } catch (error) {
+      console.error('Token refresh failed:', error);
+      setRefreshStatus('Refresh failed');
+    } finally {
+      setTimeout(() => setRefreshStatus(null), 2000);
     }
   };
 
@@ -71,6 +90,9 @@ export const Dashboard = () => {
           </div>
         )}
 
+        <button onClick={handleRefreshToken} className="refresh-button">
+          {refreshStatus || 'Refresh Token'}
+        </button>
         <button onClick={handleLogout} className="logout-button">
           Sign Out
         </button>

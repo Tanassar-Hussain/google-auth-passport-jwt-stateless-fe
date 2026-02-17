@@ -9,6 +9,11 @@ export const authAPI = {
     return response.data.user;
   },
 
+  refresh: async (): Promise<boolean> => {
+    const response = await apiClient.post('/api/v1/auth/refresh');
+    return response.data.success;
+  },
+
   logout: async (): Promise<void> => {
     await apiClient.get('/api/v1/auth/logout');
   },

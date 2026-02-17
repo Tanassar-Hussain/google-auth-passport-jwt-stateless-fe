@@ -1,36 +1,37 @@
 import { create } from 'zustand';
 import type { UserProfile } from '../types/user';
+import { authAPI } from '../api/auth';
 
 type User = UserProfile;
 
 interface AuthState {
   user: User | null;
-  token: string | null;
   isAuthenticated: boolean;
-  setAuth: (token: string, user: User) => void;
+  isLoading: boolean;
+  setAuth: (user: User) => void;
   logout: () => void;
-  initializeAuth: () => void;
+  initializeAuth: () => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
-  token: null,
   isAuthenticated: false,
+  isLoading: true,
 
-  setAuth: (token: string, user: User) => {
-    localStorage.setItem('token', token);
-    set({ token, user, isAuthenticated: true });
+  setAuth: (user: User) => {
+    set({ user, isAuthenticated: true });
   },
 
   logout: () => {
-    localStorage.removeItem('token');
-    set({ token: null, user: null, isAuthenticated: false });
+    set({ user: null, isAuthenticated: false });
   },
 
-  initializeAuth: () => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      set({ token, isAuthenticated: true });
+  initializeAuth: async () => {
+    try {
+      const user = await authAPI.getUserProfile();
+      set({ user, isAuthenticated: true, isLoading: false });
+    } catch {
+      set({ user: null, isAuthenticated: false, isLoading: false });
     }
   },
 }));

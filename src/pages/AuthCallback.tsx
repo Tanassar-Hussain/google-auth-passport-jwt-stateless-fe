@@ -1,43 +1,24 @@
 import { useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { authAPI } from '../api/auth';
 
 export const AuthCallback = () => {
-  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
 
   useEffect(() => {
-    const token = searchParams.get('token');
-
-    if (token) {
-      // Decode JWT to get user info (basic decode, not verification)
-      try {
-        const payload = JSON.parse(atob(token.split('.')[1]));
-
-        setAuth(token, {
-          id: payload.id,
-          email: payload.email,
-          displayName: payload.displayName,
-        });
-
-        // Fetch full user profile
-        authAPI.getUserProfile().then((profile) => {
-          setAuth(token, profile);
-        }).catch((error) => {
-          console.error('Failed to fetch user profile:', error);
-        });
-
+    // Cookies are set by the backend redirect — just fetch the user profile
+    authAPI.getUserProfile()
+      .then((user) => {
+        setAuth(user);
         navigate('/dashboard');
-      } catch (error) {
-        console.error('Invalid token:', error);
+      })
+      .catch((error) => {
+        console.error('Auth callback failed:', error);
         navigate('/');
-      }
-    } else {
-      navigate('/');
-    }
-  }, [searchParams, navigate, setAuth]);
+      });
+  }, [navigate, setAuth]);
 
   return (
     <div className="callback-container">
