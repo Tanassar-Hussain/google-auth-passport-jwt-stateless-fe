@@ -41,7 +41,7 @@ export const Dashboard = () => {
   }, [storeLogout, navigate]);
 
   // Auto-logout after 30 seconds of inactivity
-  useIdleTimeout(handleLogout, 30_000);
+ // useIdleTimeout(handleLogout, 30_000);
 
   if (loading) {
     return (
