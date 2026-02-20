@@ -43,21 +43,6 @@ export const Dashboard = () => {
   // Auto-logout after 30 seconds of inactivity
   useIdleTimeout(handleLogout, 30_000);
 
-  const [refreshStatus, setRefreshStatus] = useState<string | null>(null);
-
-  const handleRefreshToken = async () => {
-    try {
-      setRefreshStatus('Refreshing...');
-      await authAPI.refresh();
-      setRefreshStatus('Token refreshed!');
-    } catch (error) {
-      console.error('Token refresh failed:', error);
-      setRefreshStatus('Refresh failed');
-    } finally {
-      setTimeout(() => setRefreshStatus(null), 2000);
-    }
-  };
-
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[80vh]">
@@ -93,22 +78,13 @@ export const Dashboard = () => {
             </div>
           )}
 
-          <div className="flex flex-col gap-3">
-            <Button
-              onClick={handleRefreshToken}
-              variant="outline"
-              className="w-full cursor-pointer"
-            >
-              {refreshStatus || 'Refresh Token'}
-            </Button>
-            <Button
-              onClick={handleLogout}
-              variant="destructive"
-              className="w-full cursor-pointer"
-            >
-              Sign Out
-            </Button>
-          </div>
+          <Button
+            onClick={handleLogout}
+            variant="destructive"
+            className="w-full cursor-pointer"
+          >
+            Sign Out
+          </Button>
         </CardContent>
       </Card>
     </div>

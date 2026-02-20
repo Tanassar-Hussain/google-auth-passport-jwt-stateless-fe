@@ -1,10 +1,16 @@
 import { Button } from '@/components/ui/button';
-
-const GOOGLE_AUTH_URL = 'http://localhost:3000/api/v1/auth/google';
+import { authClient } from '../lib/auth-client';
 
 export const LoginButton = () => {
-  const handleLogin = () => {
-    window.location.href = GOOGLE_AUTH_URL;
+  const handleLogin = async () => {
+    const data = await authClient.signIn.social({
+      provider: 'google',
+      callbackURL: 'http://localhost:5173/dashboard',
+      disableRedirect: true,
+    });
+    if (data?.data?.url) {
+      window.location.href = data.data.url;
+    }
   };
 
   return (

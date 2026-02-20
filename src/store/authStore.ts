@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { UserProfile } from '../types/user';
 import { authAPI } from '../api/auth';
+import { authClient } from '../lib/auth-client';
 
 type User = UserProfile;
 
@@ -35,3 +36,5 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
   },
 }));
+
+export { authClient };
